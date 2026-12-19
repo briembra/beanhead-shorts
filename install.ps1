@@ -13,8 +13,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = 'https://github.com/briembra/beanhead-shorts.git'
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("beanhead-shorts-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
-git clone --depth 1 $repo $tmp 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "git clone failed: $repo" }
+$prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+git clone -q --depth 1 $repo $tmp 2>&1 | Out-Null
+$cloneOk = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prev
+if (-not $cloneOk) { throw "git clone failed: $repo" }
 
 $homeDir = [Environment]::GetFolderPath('UserProfile')
 $targets = @()
