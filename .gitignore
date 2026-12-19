@@ -1,0 +1,10 @@
+frames/
+stills/
+out/
+*.mp4
+*.wav
+*.pyc
+__pycache__/
+node_modules/
+*.bak
+.DS_Store
