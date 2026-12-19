@@ -22,7 +22,7 @@ Proven builds:
 - `kit/engine/` — the Three.js renderer, paint textures, motion, toon helpers.
 - `kit/tools/` — `render.mjs` (Playwright frame capture), `timing.py`, `sheet.py`, `finish.sh`, `setup.sh`.
 - `kit/example/soldier/` — compact original example (script + audio + still).
-- `kit/example/baker/` — the finished 1748-frame reference build: `story.js`, `world.js`, `toon.js`, `london.js`, `main.js`, `motion.js`.
+- `kit/example/baker/` — the finished 1748-frame reference build: `story.js`, `world.js`, `toon.js`, `london.js`, `main.js`, `motion.js`, `paint.js`, `roman.js`, `toonbase.js`, `index.html`, `lib/three.module.js` — plus the **Blender hero-prop pipeline**: `blender_props.py` (headless Blender 5.3 script) exports `models.js` (`MODELS`: car, vaultdoor, jack, lamppost — colour-grouped, triangulated, Y-up, loaded by `world.js` `model(name)`). See `SKILL.md` §4.3b.
 - `docs/` — preview contact sheet and hero stills.
 
 | Digging | The blast | Sherlock reads clean |

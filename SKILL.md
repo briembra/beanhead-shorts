@@ -1,5 +1,5 @@
 ---
-name: beanhead-shorts
+name: cartoon-audio-short
 description: Make a vertical animated cartoon short. Offers 10 ideas, writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or animated story video request.
 ---
 
@@ -60,7 +60,7 @@ Keep the final script text. It drives the timing in Stage 4, so no speech recogn
 Do everything from here without stopping. Ask only if the timing cannot be resolved.
 
 ### 4.0 Get the kit
-The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked example, plus vendored three.js r160 and the `toon.ts` Pen library from github.com/mromidev/claude-animated-shorts, both MIT). Locate the folder with `find / -name SKILL.md -path "*beanhead-shorts*" 2>/dev/null` and treat its `kit/` as read-only.
+The code kit ships **inside this skill folder** at `kit/` (engine, tools, worked example, plus vendored three.js r160 and the `toon.ts` Pen library from github.com/mromidev/claude-animated-shorts, both MIT). Locate the folder with `find / -name SKILL.md -path "*cartoon-audio-short*" 2>/dev/null` and treat its `kit/` as read-only.
 
 Then run `bash <skill>/kit/tools/setup.sh ~/shorts/<slug>`. It copies the engine and tools into the project, installs the vendored three.js, strips the types from `toon.ts` with Node 22 `module.stripTypeScriptTypes`, and links Playwright. No network is needed. If the vendored files are missing, it falls back to npm or a git clone.
 - Requirements: Node 22.6+, Python 3 with numpy + Pillow, ffmpeg, and Playwright with Chromium (`npm i -g playwright && npx playwright install chromium` if missing).
@@ -90,6 +90,27 @@ Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, light
 - Background: hills (half-buried spheres), mountains (cones + snow caps), cypress/pine trees, distant houses, painted cloud billboards.
 - Set pieces (collapses, falls, doors) are pivoted groups driven by 0..1 progress from `worldAt(f)`, with eased and staggered parts.
 - Curved diegetic text uses planar UVs. Check it isn't mirrored.
+
+### 4.3b Hero props in Blender (headless) → `web/models.js` (used in The Baker Street Job)
+Boxes in code cover walls, furniture and set dressing. For **hero props** — the ones the camera lands on and that carry the story — model them in Blender and export straight to a JS module the world loader consumes. The Baker Street Job shipped four: `car` (1971 boxy saloon), `vaultdoor` (rimmed disc, 8 bolt lugs, handwheel, dial box, hinge arms), `jack` (red hydraulic bottle jack, chrome ram, lever), `lamppost` (Victorian cast-iron post, lantern glass, finial).
+
+**Pipeline (single script, no `.blend` file, no glTF loader):**
+1. `blender_props.py` runs in Blender headless: `blender.exe --background --factory-startup --python blender_props.py` (5.3 tested; path `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`).
+2. Per model: `reset_scene()` → build from `bpy.ops.mesh.primitive_*` helpers (`box`, `cyl`, `cone`, `sphere`) → each object tagged with a palette colour key via `reg(obj, colname)` → `join_and_export(name, colour_order)`.
+3. `join_and_export` joins all objects sharing a colour, runs `bmesh` `remove_doubles` + `recalc_face_normals`, triangulates (`me.calc_loop_triangles()`), extracts position + corner normals (Blender 4.1+ `me.corner_normals`), maps axes **Blender (x,y,z) → three (x, z, −y)** (Y-up, metres, right-handed), drops degenerate tris, dedupes verts by (pos, normal), and returns `{n, c, p, nx, ny, nz, i}` per colour part.
+4. Script writes `web/models.js` (`export const MODELS = {"car":{"parts":[...]},...};`) and prints tri counts + bboxes. `main()` runs a NaN/Inf check before writing. **Never hand-edit `models.js`** — regenerate it.
+5. World loader (in `world.js`): `model(name, {glow, cast})` builds one `BufferGeometry` per part (position + normal attributes, index), each with a toon material in the part's hex colour; `emissive` equal to the colour, and `emissiveIntensity: 0.9` for the lantern glass when `glow` is on. Optionally attach a `PointLight` at the lantern.
+
+**Authoring rules that keep it clean:**
+- One palette dict `COL` per project; colours are grouped at export, so a 30-object prop collapses to 3-7 draw calls.
+- Flat shading is the default (toon look). Set `smooth=True` only on curved sides (tyres, drums) where the facets would read wrong.
+- Every object gets `apply_obj()` (transform applied) before joining; rotate cylinders with `rot=(radians(90),0,0)` to lay them along the depth axis.
+- Origin at ground centre, real metres, front facing `+X` or `+Z` in three space — document it in the header comment so placement is predictable.
+- In a shot: `const vd = model('vaultdoor'); vd.position.set(...); vd.rotation.y = ...; vd.scale.setScalar(1.42); vt.add(vd);` — store animated ones on `g.anim` / `g.vaultDoor` / `g.jack` for `worldAt(f)`.
+- Keep the script inside the project (`work/blender_props.py`) and copy it with the build; the finished example is `kit/example/baker/blender_props.py` + `kit/example/baker/models.js`.
+
+**When it's worth it:** the prop is on screen for more than a beat, has readable silhouette detail (wheel, dial, lantern, bumper, lever), or needs to animate (door swinging, jack raising). When it's background dressing, keep it as `tbox`/primitives.
+**When it isn't:** don't route the whole world through Blender — sets, rooms and textures are faster and more editable in `world.js` + `paint.js`.
 
 ### 4.4 Cast (`web/roman.js` → `web/toon.js`)
 - `romanFront(p, outfitKey, opts)` draws on a 600x1000 design canvas with soles at y=975. The card is 2.25 m tall, so 1 unit = 0.00225 m.
@@ -250,7 +271,7 @@ This is the single most common note on anything longer than ~30 s, and it always
 9. **Grime sells the work.** A `dirt: 0..1` option in the actor draw: 4-6 semi-transparent mud ovals on cheeks/brow, 4-5 on the coat, a dab on each hand. Only on diggers/haulers, never the boss.
 10. **Show the mechanism, then the consequence.** Explosives beat: charge bundle on the floor (red sticks + clock + fuse wire), detonator box with a T-bar, plunger going down over ~5 frames, *then* the fireball. Blast beat: layered shock rings, orange fireball with spikes, yellow core, smoke **above** the fireball, 10+ clods on ballistic arcs, 2-3 tumbling TNT sticks, and the floor geometry swapping to a black hole + cracked slabs at the hit frame. One sparkle plus one puff is not an explosion.
 
-**Reference build:** `kit/example/baker/` holds the finished `story.js`, `world.js`, `toon.js`, `london.js`, `main.js` for The Baker Street Job — 27 shots, 1748 frames, the single-key cameras, the digging poses, the dirt factor, the TNT/plunger/blast cards and the box-door vault. When a new short needs a mechanic from §4.15, lift the function shape from there instead of re-inventing it.
+**Reference build:** `kit/example/baker/` holds the finished `story.js`, `world.js`, `toon.js`, `london.js`, `main.js`, plus `models.js` (Blender-exported hero props) and `blender_props.py` (the headless Blender generator) — 27 shots, 1748 frames, the single-key cameras, the digging poses, the dirt factor, the TNT/plunger/blast cards and the box-door vault. When a new short needs a mechanic from §4.15 or a hero prop (§4.3b), lift the function shape from there instead of re-inventing it.
 
 **Shot-level fixes that were worth the most (copy these shapes):**
 - **Wall-map planning shot**: stand the gang *around* the map at readable scale, map large on the wall, one actor pointing, one holding a rolled plan. Never let the boss get cropped at frame edge.

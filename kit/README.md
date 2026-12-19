@@ -9,7 +9,11 @@ Audio in, finished vertical cartoon short out. 2D bean-head cards in an inked, p
 - `example/soldier/` the compact worked example "The Soldier Who Never Left" (story.js shot plan + audio.py cue table).
 - `example/baker/` the finished 58.3 s reference build "The Baker Street Job": `story.js` (27 shots, one camera key each,
   digging, TNT/plunger/blast cards), `world.js` (5 sets, hinged deposit boxes, tunnel, radio room), `toon.js`
-  (LONDON cast, shovel poses, dirt factor, props), `london.js`, `main.js`, `motion.js`.
+  (LONDON cast, shovel poses, dirt factor, props), `london.js`, `main.js`, `motion.js`, `paint.js`, `roman.js`,
+  `toonbase.js`, `index.html`, `lib/three.module.js`, plus the **Blender hero-prop pipeline**:
+  `blender_props.py` (headless Blender 5.3 script) -> `models.js` (`MODELS`: car, vaultdoor, jack, lamppost —
+  colour-grouped, triangulated, Y-up; consumed by `world.js` `model(name)`). Re-run:
+  `blender.exe --background --factory-startup --python blender_props.py`. See SKILL.md section 4.3b.
 - `tools/` setup.sh (new project), timing.py (word timings), render.mjs (frames), sheet.py (contact sheets), finish.sh (encode + QA).
 
 Quick start: `bash tools/setup.sh ~/shorts/my-short && cd ~/shorts/my-short && python3 timing.py voice.mp3 script.txt --out work`
