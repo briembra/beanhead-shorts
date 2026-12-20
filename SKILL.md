@@ -1,6 +1,6 @@
 ---
 name: cartoon-audio-short
-description: Make a vertical animated cartoon short. Offers 10 ideas, writes the script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level. Use for any cartoon short or animated story video request.
+description: Make a vertical animated cartoon short, specialised for true-crime stories — heists, robberies, escapes, cons, unsolved cases. Offers 10 ideas, writes a sourced script, then turns the user's voiceover into a finished MP4 with music and SFX at half the voice level, plus title, description and tags. Use for any cartoon short, animated story, or real-crime video request.
 ---
 
 # Cartoon short: idea → script → voiceover → finished MP4
@@ -39,6 +39,7 @@ What makes an idea "perfect" for this format:
 - Mix the 10 across eras and themes: ancient, medieval, 1800s, modern, science, animals, inventions, disasters, weird laws, lucky accidents.
 - For anything presented as true, verify the key facts with a web search before offering it. Don't present a viral legend as fact. If the user wants it anyway, frame it as "legend says".
 - No real living people as the butt of a joke, nothing graphic and nothing political.
+- **Crime ideas follow §G.1 and §G.6**: two sources per fact, no invented dialogue, no living suspect named, and the "why it animates well" line must name the failing tool and the discovery accident — those two shots are what make a crime short work.
 
 ## Stage 3: Script (after they pick)
 Write the narration only (no stage directions in the spoken text), sized at about 3.7 words/s: 20 s ≈ 75 words, 30 s ≈ 110, 60 s ≈ 220. Formula:
@@ -55,6 +56,71 @@ Then reply with:
 - Recording tips: one steady, warm narrator voice; ElevenLabs works well (a deep narrator voice, speed about 1.05-1.1, stability about 45-55 %). Mp3 or wav is fine. Leave natural pauses at sentence ends. Export without music.
 - The ask: **"Upload the voiceover when it's ready and I'll make the full video."**
 Keep the final script text. It drives the timing in Stage 4, so no speech recognition is needed. If they recorded a changed version, ask for the final text.
+
+## Genre: true crime (the specialisation)
+
+This skill is tuned for real-crime shorts: heists, robberies, escapes, cons, forgeries, disappearances, unsolved cases, police blunders, courtroom twists. Everything below overrides the generic guidance in Stage 2/3 when the story is a real crime. The reference build is **The Baker Street Job** (1971 Lloyd's Bank tunnel, 58.3 s, 27 shots).
+
+### G.1 Sourcing rules (before a single shot is planned)
+
+- **Two independent sources per fact.** Court records, contemporary newspapers, books and museum/police archives outrank aggregator blogs and "top 10 heists" listicles, which copy each other. If two sources disagree, say so in the script ("accounts differ") or leave the detail out.
+- **Numbers must be the numbers.** Amounts, dates, distances, box counts and sentences are the spine of a crime short. Pick one figure per fact and reuse it in the narration, the description and any on-screen text. Never round in one place and be exact in another.
+- **No invented dialogue, no invented thoughts.** You may say what a recording captured, never what a man was thinking. No "he panicked" unless a source says he panicked.
+- **Name the convicted, not the suspected.** A living private person is only named as a perpetrator if they were convicted and the case was publicly reported. Otherwise: "one of them", "the gang", "the driver". Victims are described, never identified beyond what the reporting already made public.
+- **Say what is unknown.** "The rest is still missing" is a stronger ending than a made-up resolution, and it is the line that produces comments.
+- **No operational detail that works as instruction.** Keep tunnel depth, tool settings and chemistry at the level of the published reporting. The story is the mistake, not the method.
+
+### G.2 Beat sheet (crime, 45-60 s)
+
+1. **Cold open — the impossible fact** (0-4 s, one sentence, no date, no names): "Two doors from a London bank, a gang rents a shop and tunnels 40 feet into its vault."
+2. **The ledger** (4-10 s): the size of it — boxes emptied, money taken, how long it ran. Numbers first, adjectives never.
+3. **The plan** (10-20 s): how it was supposed to work, told as labour, not as cleverness. Weekends, bags of rubble, a man measuring a vault with an umbrella.
+4. **The build** (20-32 s): the montage of competence. This is where the audience starts rooting for them, which is the point.
+5. **The failure** (32-40 s): the tool that broke, the door that stuck, the safe that would not open. One beat, physical, visible.
+6. **The discovery** (40-48 s): the accident that undoes it — a radio ham, a neighbour, a parking ticket, a dropped receipt. The smaller the cause, the better the short.
+7. **The bust** (48-54 s): who was caught and the single dumbest detail. One line, no gloating.
+8. **The open loop** (54-58 s): the money that was never recovered, the man never found, the question nobody answered. Last words of the video, and the first line of the description.
+
+Cut any beat that has no picture. If beat 5 or 6 cannot be shown, the story is not ready.
+
+### G.3 Narration voice for crime
+
+- Past tense, third person, flat delivery. The facts carry the drama; the narrator never sells it.
+- Cold open may be present tense for one sentence, then drop into past.
+- Short sentences, 6-14 words. Numbers as words in speech ("two hundred and sixty-eight"), digits in the description.
+- One dry ironic line maximum, and only at the bust. Never joke about a victim.
+- No "shocking", "insane", "you won't believe", no rhetorical questions inside the narration. The hook is a fact, not a tease.
+- End on the ledger or the open question, never on a moral.
+
+### G.4 Visual grammar for crime
+
+Six shot types carry a whole crime short; build these before anything exotic:
+
+- **Establishing exterior** — the street, the bank front, the shop two doors down. Static, wide, one sign that dates it.
+- **The plan shot** — blueprint, map or hand-drawn diagram on a table, camera drifting over it. Cheapest way to explain a scheme.
+- **Labour montage** — three to five short shots of the same action (digging, bagging, hauling) at increasing depth. Sells scale without a single wide shot.
+- **The failing tool** — jack, drill, door, lock. Show the tool, then show it not moving. Hold two extra frames on the failure.
+- **The discovery** — a radio, a telephone, a police car, a curtain twitching. Small object, close, quiet.
+- **The ledger** — empty boxes, scattered papers, the count on a table. This is the shot the description quotes.
+
+Props must be readable at phone size: umbrella, walkie-talkie, jack, shovel, cassette, safe deposit box. One hero prop per shot, in a hand or on a surface, never both.
+
+### G.5 Packaging (title, description, tags)
+
+Researched against how history and crime shorts actually ship: the big animation channels (TheOdd1sOut, Simon's Cat, Pencilmation) leave descriptions near-empty and let the title work, while history channels (Simple History, History Matters) use the description as a **second hook** with the facts that did not fit in the runtime. For a crime short, use the history model.
+
+- **Title**: hook + one concrete detail, under ~60 characters before `#shorts`. "They Tunneled 40 Feet Into a London Bank (1971)" beats "The Baker Street Job — Bank Heist". Keep the project title for the file name, not the upload.
+- **Description**: 4-6 short paragraphs. Open with the same impossible fact as the cold open, then the labour, the failure, the dumb mistake, the ledger. Close with the open question and a number in it. No links, no "subscribe", no emoji spam.
+- **Hashtags**: `#shorts` plus 4-6 topical ones (era, city, crime type, subject). More than ~7 and YouTube ignores them.
+- **Tags**: one line of comma-separated terms under 500 characters — case name, bank/institution, year, city, crime type, plus common misspellings. Tags are weak; they exist for spelling variants, nothing more.
+- **Never** put `#shorts` in the tags field, and never promise a part 2 you have not made.
+
+### G.6 Sensitivity gate (run before render)
+
+- No reconstructed violence, no blood, no bodies, no weapons pointed at people. Crime is shown as labour, failure and consequence.
+- No living suspect accused, no victim's face, no real address that is still a home.
+- Nothing that reads as a how-to. If a viewer could repeat the method from the video, cut the detail.
+- If the case involves a death, the tone drops the irony entirely and the last line is the fact, not the joke.
 
 ## Stage 4: Build the video (after the voiceover is uploaded)
 Do everything from here without stopping. Ask only if the timing cannot be resolved.
@@ -232,6 +298,7 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 - Run `node render.mjs frames "0-<N-1>"` with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines.
 - Run `bash finish.sh "Title"`. It applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix.
 - Deliver the MP4 with SendUserFile and a few lines on what each shot shows. Offer captions, tweaks, or the next idea from the list.
+- **Ship the packaging with the file** (§G.5): upload title, 4-6 paragraph description, hashtag line, and the tag line. For a crime short this is not optional — the description carries the facts that did not fit in 58 seconds, and the numbers in it must match the narration exactly.
 - **Hosting the file (when the user wants a link):** serve `out/` with a local static server on a fixed port and tunnel it. `ngrok` free tier dies with `ERR_NGROK_725` (monthly bandwidth limit) mid-project — keep it in the back pocket but fall back to `ssh -R 80:localhost:<port> serveo.net` (free, URL on stdout, anonymous tunnels expire after ~10 min so tell the user to open it right away) or `npx localtunnel --port <port>`. Verify with a `HEAD` that returns 200 and the exact new byte length — browsers/CDNs cache the old video otherwise. `localhost.run` now refuses anonymous keyless tunnels. If a tunnel dies, localhost is still served; say so.
 
 - **Post stack (do not ship flat toon output).** `ink` pass: ink px 3.0, filmic S-curve contrast, split-tone (warm highlights / violet shadows), saturation trim to ~1.0–1.08, vignette 0.2–0.34. Then a bloom/halation pass: bright pixels (>0.78) downsampled and blurred, added back at 0.35–0.5, plus subtle animated grain. Toon output without bloom/contrast reads flat and cheap next to painted-3D references.

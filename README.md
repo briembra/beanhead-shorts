@@ -1,7 +1,7 @@
 # beanhead-shorts
 
-**A portable agent skill for making vertical 1080×1920 animated cartoon shorts from a voiceover.**
-Flat 2D bean-head characters (canvas-drawn cards, plum outlines) in a painted, black-inked 3D world built in Three.js. 30 fps, as long as the voiceover. Music + SFX are synthesized and sit at half the voice level.
+**A portable agent skill for making vertical 1080×1920 animated cartoon shorts from a voiceover — specialised for true crime: heists, robberies, escapes, cons, unsolved cases.**
+Flat 2D bean-head characters (canvas-drawn cards, plum outlines) in a painted, black-inked 3D world built in Three.js. 30 fps, as long as the voiceover. Music + SFX are synthesized and sit at half the voice level. Ships with the sourced-script rules and the upload packaging (title, description, hashtags, tags).
 
 Proven builds:
 
@@ -16,6 +16,7 @@ Proven builds:
 ## What's inside
 
 - `SKILL.md` — the full playbook: idea → script → voiceover → shot list → set/cast build → action pass → audio → GPU render → encode → QA → delivery.
+  - **§Genre: true crime** — the specialisation: two-source fact rules, the 8-beat crime sheet (cold open → ledger → plan → build → failure → discovery → bust → open loop), crime narration voice, the six shot types that carry a heist, the packaging rules (title / 4-6 paragraph description / hashtags / tags) researched against how Simple History and History Matters ship, and a sensitivity gate before render.
   - **§4.15 Readability doctrine** — the pass behind *The Baker Street Job*: static single-key cameras, wider staging, nobody overlapping, DOF off, smoke low and small, real tools in hand (shovel / TNT / plunger), frame-driven digging, grime on workers, visible charges before a visible explosion, and the cheap stills-sheet loop that catches dead shots.
 - `commands/beanhead.md` — `/beanhead [idea|script|voiceover]`: start a new short from scratch.
 - `commands/beanhead-fix.md` — `/beanhead-fix`: the readability/action revision pass on an existing build ("I can't see what's happening").
